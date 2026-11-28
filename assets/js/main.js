@@ -110,4 +110,6 @@ if (_h) {
   if (demo[_h]) demo[_h]();
   else go(_h);
   document.getElementById('toast').classList.remove('on');
+} else {
+  tourStart(); // tanpa hash: langsung buka tutorial
 }

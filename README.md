@@ -26,7 +26,7 @@ KAI WorkLink adalah paket langganan perjalanan kerja: KRL ditambah shuttle dari 
 
 Tidak perlu instalasi atau build.
 
-- **Lokal:** buka `index.html` langsung di browser. Di laptop, tampilan muncul dalam bingkai ponsel; di HP, tampilan memenuhi layar.
+- **Lokal:** buka `index.html` langsung di browser. Di laptop, tampilan muncul dalam bingkai ponsel di tengah layar; di HP, tampilan memenuhi layar.
 - **Online (GitHub Pages):** di repo ini buka **Settings → Pages**, pada *Build and deployment* pilih **Source: GitHub Actions**. Setiap push ke `main` akan otomatis dideploy oleh `.github/workflows/pages.yml`.
 
 Layar tertentu bisa dibuka langsung lewat hash URL: `#wl`, `#wl-onb`, `#wl-pick`, `#wl-trip`, `#wl-qr`, `#wl-hist`, `#wl-rate`, `#hr`, `#drv`, `#ops`. State demo untuk tangkapan layar: `#wl-onb2`, `#wl-onb3`, `#wl-trip-live` (shuttle siap), `#wl-trip-delay` (KRL telat 4 menit, shuttle menunggu), `#wl-late` (KRL telat 12 menit, kursi pindah).
@@ -35,7 +35,7 @@ Panel prototipe (flowchart alur dan 10 tangkapan layar fitur) ada di `docs/panel
 
 ## Alur yang bisa dicoba
 
-Pengguna bisa berganti peran lewat tombol **Karyawan · HR · Sopir · Kendali KAI** di dalam WorkLink (atau di panel samping pada laptop).
+Saat dibuka, **tutorial 13 langkah** langsung berjalan dan memandu dari aktivasi sampai pusat kendali (bisa dilewati, dan dibuka lagi lewat tombol **▶ Tutorial** di bar oranye). Setelah itu pengguna bisa berganti peran lewat tombol **Karyawan · HR · Sopir · Kendali KAI** di dalam WorkLink. Hash URL tidak memicu tutorial.
 
 **Karyawan** (deck Appendix 5)
 1. **Aktivasi** – email kerja dicocokkan dengan daftar HR, titik & tarif langsung terpasang, pilih pola kerja (Flex, Reguler, Hybrid), persetujuan data. Email kantor yang belum terdaftar diarahkan ke jalur penumpang umum.
@@ -77,6 +77,7 @@ kai-worklink/
 │   │   ├── pick.js            # pilih keberangkatan
 │   │   ├── driver.js          # aplikasi sopir: manifest & pindai QR
 │   │   ├── ops.js             # pusat kendali KAI
+│   │   ├── tour.js            # tutorial langkah demi langkah
 │   │   └── main.js            # jam, status jam sibuk, binding konfigurasi, inisialisasi
 │   └── img/icon.svg
 ├── docs/screenshots/          # tangkapan layar untuk proposal dan pitch deck

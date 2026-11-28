@@ -17,24 +17,6 @@
   </head>
   <body>
     <div class="stage">
-      <aside class="side">
-        <h1>Prototipe <span>KAI WorkLink</span> di dalam Access by KAI</h1>
-        <p>
-          Paket langganan perjalanan kerja: KRL + shuttle dari stasiun ke kantor, ditagih ke perusahaan.
-          Prototipe konsep untuk BPC ITB Insight 2026 · Team LDR. Bukan aplikasi resmi; seluruh data adalah contoh.
-        </p>
-        <ol>
-          <li><b>Aktivasi</b>: akun kantor terdeteksi dari email kerja yang didaftarkan HR.</li>
-          <li><b>Pilih jam</b>: kursi diamankan sejak tap-in KRL, 12 kursi per shuttle.</li>
-          <li><b>Pantau</b>: posisi KRL dan shuttle dalam satu layar, coba simulasi KRL telat.</li>
-          <li><b>Naik</b> dengan QR dinamis, lalu <b>nilai</b> perjalanan.</li>
-        </ol>
-        <p style="margin-top: 14px"><b>Lihat sebagai:</b></p>
-        <div class="sideroles">
-          <button onclick="role('emp')">Karyawan</button><button onclick="role('hr')">HR perusahaan</button><button onclick="role('drv')">Sopir</button><button onclick="role('ops')">Pusat kendali KAI</button>
-        </div>
-        <span class="tag">Tarif: Rp15 rb jam sibuk · Rp12 rb luar jam sibuk · dibayar kantor</span>
-      </aside>
 
       <div class="phone" id="phone">
         <div class="status">
@@ -48,7 +30,7 @@
             ><i></i
           ></span>
         </div>
-        <div class="proto">PROTOTIPE KONSEP · BUKAN APLIKASI RESMI KAI · DATA CONTOH</div>
+        <div class="proto">PROTOTIPE KONSEP · DATA CONTOH · <button onclick="tourStart()">▶ Tutorial</button></div>
 
         <div class="screens">
           <!-- ================= BERANDA ================= -->
@@ -1025,6 +1007,7 @@
           <div class="sheet" id="sheet"></div>
         </div>
         <div class="toast" id="toast"></div>
+        <div class="tour" id="tour"></div>
       </div>
     </div>
 
@@ -1041,6 +1024,7 @@
     <script src="assets/js/pick.js"></script>
     <script src="assets/js/driver.js"></script>
     <script src="assets/js/ops.js"></script>
+    <script src="assets/js/tour.js"></script>
     <script src="assets/js/main.js"></script>
   </body>
 </html>

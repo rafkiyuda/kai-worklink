@@ -53,14 +53,12 @@ function renderRoles() {
       ([k, t]) => `<button class="${k === wlMode ? 'on' : ''}" onclick="role('${k}')">${t}</button>`,
     ).join('');
   });
-  document
-    .querySelectorAll('.sideroles button')
-    .forEach((b, i) => b.classList.toggle('on', L[i][0] === wlMode));
 }
 
 /* toast & sheet */
 let tt;
 function toast(msg) {
+  if (typeof touring !== 'undefined' && touring) return;
   const t = $('toast');
   t.innerHTML =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED6B23" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>' +
