@@ -20,16 +20,20 @@
       <aside class="side">
         <h1>Prototipe <span>KAI WorkLink</span> di dalam Access by KAI</h1>
         <p>
-          Prototipe konsep untuk BPC ITB Insight 2026 · Team LDR. Bukan aplikasi resmi; seluruh data adalah
-          contoh.
+          Paket langganan perjalanan kerja: KRL + shuttle dari stasiun ke kantor, ditagih ke perusahaan.
+          Prototipe konsep untuk BPC ITB Insight 2026 · Team LDR. Bukan aplikasi resmi; seluruh data adalah contoh.
         </p>
         <ol>
-          <li>Ketuk menu <b>WorkLink</b> di Beranda atau tombol oranye di tengah.</li>
-          <li>Akun kantor terdeteksi otomatis dari <b>email kerja</b> yang didaftarkan HR.</li>
-          <li>Coba <b>Simulasikan perjalanan</b> di tab Perjalanan.</li>
-          <li>Ganti ke <b>Mode HR</b> untuk melihat dashboard perusahaan.</li>
+          <li><b>Aktivasi</b>: akun kantor terdeteksi dari email kerja yang didaftarkan HR.</li>
+          <li><b>Pilih jam</b>: kursi diamankan sejak tap-in KRL, 12 kursi per shuttle.</li>
+          <li><b>Pantau</b>: posisi KRL dan shuttle dalam satu layar, coba simulasi KRL telat.</li>
+          <li><b>Naik</b> dengan QR dinamis, lalu <b>nilai</b> perjalanan.</li>
         </ol>
-        <span class="tag">Data ilustrasi · harga belum final</span>
+        <p style="margin-top: 14px"><b>Lihat sebagai:</b></p>
+        <div class="sideroles">
+          <button onclick="role('emp')">Karyawan</button><button onclick="role('hr')">HR perusahaan</button><button onclick="role('drv')">Sopir</button><button onclick="role('ops')">Pusat kendali KAI</button>
+        </div>
+        <span class="tag">Tarif: Rp15 rb jam sibuk · Rp12 rb luar jam sibuk · dibayar kantor</span>
       </aside>
 
       <div class="phone" id="phone">
@@ -281,7 +285,7 @@
             <div class="banner" onclick="openWL()">
               <div style="flex: 1; position: relative; z-index: 1">
                 <h4>Kerja tanpa ribet, dari KRL sampai meja kantor</h4>
-                <p>KAI WorkLink: langganan KRL + shuttle, dibayar kantor. Lebih hemat di luar jam sibuk.</p>
+                <p>KAI WorkLink: KRL + shuttle stasiun ke kantor, dibayar kantor. Shuttle menunggu kalau KRL telat.</p>
                 <span class="cta">Aktifkan sekarang</span>
               </div>
               <svg width="74" height="74" viewBox="0 0 74 74" fill="none">
@@ -305,9 +309,9 @@
                     <svg width="16" height="10" viewBox="0 0 16 10">
                       <path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="#ED6B23" stroke-width="2" />
                     </svg>
-                    Sudirman
+                    Tanjung Barat
                   </div>
-                  <span class="chip o" style="margin-top: 6px">Ditanggung WorkLink</span>
+                  <span class="chip o" style="margin-top: 6px">+ Shuttle WorkLink 07.05</span>
                 </div>
                 <svg
                   width="44"
@@ -353,8 +357,8 @@
               <div class="card ticket" onclick="sheet('commuterqr')" style="cursor: pointer">
                 <div class="tl">
                   <small>Commuter Line · Hari ini · 06.15</small>
-                  <div class="route">Bogor → Sudirman</div>
-                  <span class="chip o" style="margin-top: 6px">WorkLink · Paket Flex</span>
+                  <div class="route">Bogor → Tanjung Barat</div>
+                  <span class="chip o" style="margin-top: 6px">WorkLink · Shuttle Bay B2 07.05</span>
                 </div>
                 <span class="chip g">Aktif</span>
               </div>
@@ -413,25 +417,13 @@
             </div>
           </section>
 
-          <!-- ================= WL: ONBOARDING ================= -->
+          <!-- ================= WL: AKTIVASI (Appendix 5 langkah 1) ================= -->
           <section class="screen" id="s-wl-onb">
             <div class="ph">
-              <button onclick="go('home')" aria-label="Kembali">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
+              <button onclick="go('home')" aria-label="Kembali"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg></button>
               <h2>
                 Aktivasi WorkLink
-                <div class="sub">Langkah <span id="onbStep">1</span> dari 3</div>
+                <div class="sub">Langkah <span id="onbStep">1</span> dari 3 · sekali saja</div>
               </h2>
             </div>
             <div class="sec">
@@ -439,29 +431,17 @@
 
               <div id="onb1">
                 <div class="alert g">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                  >
-                    <path d="M5 12l5 5 9-10" />
-                  </svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10" /></svg>
                   <div>
-                    <b>Akun kantormu terdeteksi.</b> HR PT Maju Sejahtera sudah mendaftarkan email kerjamu ke
-                    WorkLink. Tidak perlu kode apa pun.
+                    <b>Akun kantormu terdeteksi.</b> Email kerjamu cocok dengan daftar karyawan dari HR
+                    PT Maju Sejahtera. Tidak perlu kode atau aplikasi baru.
                   </div>
                 </div>
                 <div class="card mt" id="compFound">
                   <div class="row">
                     <div>
                       <div class="small">Email kerja terdaftar</div>
-                      <b style="color: var(--navy-d); font-size: 14px" id="workEmail"
-                        >rafki@majusejahtera.co.id</b
-                      >
+                      <b style="color: var(--navy-d); font-size: 14px" id="workEmail">rafki@majusejahtera.co.id</b>
                     </div>
                     <span class="chip g">Cocok</span>
                   </div>
@@ -469,311 +449,211 @@
                   <div class="row">
                     <div>
                       <b style="color: var(--navy-d); font-size: 14px">PT Maju Sejahtera</b>
-                      <div class="small">Menara Sudirman · 214 karyawan terdaftar</div>
+                      <div class="small">TB Simatupang · <span data-bind="hrEmployees"></span> karyawan terdaftar WorkLink</div>
                     </div>
                     <span class="chip n">Mitra WorkLink</span>
                   </div>
                   <div class="divider"></div>
                   <div class="row small">
-                    <span>Paket kantor</span><b style="color: var(--navy-d)">Flex + Hybrid</b>
+                    <span>Titik shuttle</span><b style="color: var(--navy-d)">Tanjung Barat · Bay B2</b>
                   </div>
                   <div class="row small" style="margin-top: 4px">
-                    <span>Ditanggung perusahaan</span><b style="color: var(--navy-d)" data-bind="share"></b>
+                    <span>Tarif shuttle</span><b style="color: var(--navy-d)"><span data-bind="pPeak"></span> / <span data-bind="pOff"></span></b>
+                  </div>
+                  <div class="row small" style="margin-top: 4px">
+                    <span>Dibayar oleh</span><b style="color: var(--green)">Kantor · bagianmu Rp0</b>
                   </div>
                 </div>
                 <p class="small" style="margin-top: 10px; line-height: 1.6">
-                  Terdeteksi dari email kerja yang terhubung ke akun Access by KAI-mu. Bukan kamu, atau email
-                  kerjamu berbeda?
+                  Terdeteksi dari email kerja di akun Access by KAI-mu. Bukan kamu, atau email kerjamu berbeda?
                 </p>
-                <button class="btn s" style="margin-top: 8px" onclick="toggleEmail()">
-                  Gunakan email kerja lain
-                </button>
+                <button class="btn s" style="margin-top: 8px" onclick="toggleEmail()">Gunakan email kerja lain</button>
                 <div id="emailBox" style="display: none">
                   <label class="f" for="email">Email kerja</label>
-                  <input
-                    class="inp"
-                    id="email"
-                    type="email"
-                    placeholder="nama@kantor.co.id"
-                    autocomplete="off"
-                  />
-                  <div class="err" id="codeErr">
-                    Domain email belum terdaftar di WorkLink. Untuk demo, gunakan @majusejahtera.co.id.
-                  </div>
+                  <input class="inp" id="email" type="email" placeholder="nama@kantor.co.id" autocomplete="off" />
+                  <div class="err" id="codeErr">Domain email belum terdaftar di WorkLink.</div>
                   <button class="btn n mt" onclick="checkEmail()">Cek email</button>
+                  <button class="btn s mt" id="publicBtn" style="display: none" onclick="sheet('umum')">
+                    Naik sebagai penumpang umum
+                  </button>
                 </div>
                 <button class="btn p" style="margin-top: 12px" onclick="onbGo(2)">Ya, ini kantor saya</button>
               </div>
 
               <div id="onb2" style="display: none">
                 <h3 style="font-size: 15px; color: var(--navy-d)">Atur rute harianmu</h3>
-                <label class="f" for="from">Stasiun asal</label>
+                <label class="f" for="from">Stasiun asal (tap-in KRL)</label>
                 <select class="inp" id="from">
                   <option>Bogor</option>
                   <option>Depok</option>
-                  <option>Bekasi</option>
-                  <option>Tangerang</option>
-                  <option>Serpong</option>
-                </select>
-                <label class="f" for="to">Stasiun tujuan</label>
-                <select class="inp" id="to">
-                  <option>Sudirman</option>
-                  <option>Karet</option>
-                  <option>Tanah Abang</option>
+                  <option>Citayam</option>
+                  <option>Bojonggede</option>
                   <option>Manggarai</option>
                 </select>
+                <label class="f" for="to">Stasiun turun (titik WorkLink)</label>
+                <select class="inp" id="to">
+                  <option>Tanjung Barat</option>
+                  <option>Pasar Minggu</option>
+                  <option>Cawang</option>
+                </select>
                 <label class="f">Titik jemput shuttle</label>
-                <div class="opt on" onclick="pick(this, 'pt')">
+                <div class="opt on" onclick="pick(this)">
                   <span class="rad"></span>
-                  <div>
-                    <b>Bay B2 · Pintu Barat Sudirman</b><small>2 menit jalan kaki · ke Menara Sudirman</small>
-                  </div>
-                </div>
-                <div class="opt" onclick="pick(this, 'pt')">
-                  <span class="rad"></span>
-                  <div>
-                    <b>Bay A1 · Pintu Timur</b><small>4 menit jalan kaki · ke kawasan Setiabudi</small>
-                  </div>
+                  <div><b>Bay B2 · area parkir stasiun</b><small>±2 menit jalan kaki dari gerbang · rute ±3 km ke kantor</small></div>
                 </div>
                 <label class="f">Pola kerja</label>
-                <div class="opt on" onclick="pick(this, 'pk')">
+                <div class="opt on" onclick="pick(this)">
                   <span class="rad"></span>
-                  <div><b>Flex</b><small>Berangkat di luar jam sibuk, shuttle lebih murah</small></div>
+                  <div><b>Flex</b><small>Berangkat sebelum 06.30 atau sesudah 08.30 · tarif <span data-bind="pOff"></span></small></div>
                 </div>
-                <div class="opt" onclick="pick(this, 'pk')">
+                <div class="opt" onclick="pick(this)">
                   <span class="rad"></span>
-                  <div><b>Reguler</b><small>Berangkat dan pulang di jam sibuk</small></div>
+                  <div><b>Reguler</b><small>Berangkat dan pulang di jam sibuk · tarif <span data-bind="pPeak"></span></small></div>
                 </div>
-                <div class="opt" onclick="pick(this, 'pk')">
+                <div class="opt" onclick="pick(this)">
                   <span class="rad"></span>
-                  <div><b>Hybrid</b><small>Ke kantor 3 hari per minggu</small></div>
+                  <div><b>Hybrid</b><small>Ke kantor beberapa hari per minggu · tarif mengikuti jam tap-in</small></div>
                 </div>
-                <button class="btn p" style="margin-top: 16px" onclick="onbGo(3)">Lanjut</button>
+                <p class="small" style="margin-top: 10px">Kursimu disiapkan sesuai pola kerja. Tidak perlu pesan ulang setiap hari.</p>
+                <button class="btn p" style="margin-top: 14px" onclick="onbGo(3)">Lanjut</button>
               </div>
 
               <div id="onb3" style="display: none">
                 <h3 style="font-size: 15px; color: var(--navy-d)">Persetujuan data perjalanan</h3>
                 <div class="card mt small" style="line-height: 1.7">
-                  <b style="color: var(--navy-d)">Yang dibagikan ke HR</b><br />• Jumlah perjalanan dan biaya
-                  bulanan<br />• Porsi perjalanan di luar jam sibuk<br />• Estimasi emisi yang dihemat<br />
+                  <b style="color: var(--navy-d)">Yang dilihat HR</b><br />• Tagihan bulanan per perjalanan<br />• Ketepatan tiba di kantor<br />• Bukti keterlambatan KRL<br />• Estimasi emisi yang dihindari (laporan agregat)
                   <div class="divider"></div>
-                  <b style="color: var(--navy-d)">Yang tidak dibagikan</b><br />• Riwayat lokasi detail dan
-                  jam per perjalanan<br />• Data pribadi di luar perjalanan kerja
+                  <b style="color: var(--navy-d)">Yang tidak dilihat HR</b><br />• Alamat rumah dan riwayat lokasi detail<br />• Perjalanan di luar urusan kerja
                 </div>
-                <label class="check"
-                  ><input
-                    type="checkbox"
-                    id="consent"
-                    onchange="document.getElementById('consErr').style.display = 'none'"
-                  />Saya setuju data perjalanan kerja dipakai untuk penagihan dan laporan agregat sesuai UU
-                  Pelindungan Data Pribadi.</label
-                >
+                <label class="check"><input type="checkbox" id="consent" onchange="document.getElementById('consErr').style.display = 'none'" />Saya setuju data perjalanan kerja dipakai untuk penagihan dan laporan ke HR sesuai UU Pelindungan Data Pribadi.</label>
                 <div class="err" id="consErr">Centang persetujuan dulu untuk melanjutkan.</div>
-                <button class="btn p" style="margin-top: 16px" onclick="finishOnb()">
-                  Aktifkan WorkLink
-                </button>
+                <button class="btn p" style="margin-top: 16px" onclick="finishOnb()">Aktifkan WorkLink</button>
               </div>
             </div>
           </section>
 
-          <!-- ================= WL: HOME (KARYAWAN) ================= -->
+          <!-- ================= WL: BERANDA KARYAWAN (langkah 2) ================= -->
           <section class="screen" id="s-wl">
             <div class="wlhero">
               <div class="top">
                 <div>
                   <div class="logo">Work<b>Link</b></div>
-                  <div class="comp">PT Maju Sejahtera · Paket Flex</div>
+                  <div class="comp">PT Maju Sejahtera · Pola Flex</div>
                 </div>
-                <div class="toggle">
-                  <button class="on" onclick="mode('emp')">Karyawan</button
-                  ><button onclick="mode('hr')">Mode HR</button>
-                </div>
+                <span class="chip g" style="background: rgba(255, 255, 255, 0.16); color: #fff">Aktif</span>
               </div>
+              <div class="roles"></div>
               <div class="peak">
                 <div class="row">
                   <div>
                     <div class="lbl">Status sekarang</div>
                     <div class="big" id="peakStatus">Di luar jam sibuk</div>
                   </div>
-                  <span class="badge-flex" id="peakBadge">HARGA FLEX</span>
+                  <span class="badge-flex" id="peakBadge">LUAR JAM SIBUK</span>
                 </div>
                 <div class="bar">
-                  <span style="flex: 1; background: #7ad3a0"></span
-                  ><span style="flex: 2; background: var(--orange)"></span
-                  ><span style="flex: 8; background: #7ad3a0"></span
-                  ><span style="flex: 2; background: var(--orange)"></span
-                  ><span style="flex: 2.5; background: #7ad3a0"></span>
+                  <span style="flex: 0.5; background: #7ad3a0"></span><span style="flex: 2; background: var(--orange)"></span><span style="flex: 8; background: #7ad3a0"></span><span style="flex: 2; background: var(--orange)"></span><span style="flex: 2.5; background: #7ad3a0"></span>
                 </div>
-                <div class="legend">
-                  <span>05.30</span><span>06.30–08.30</span><span>16.30–18.30</span><span>21.00</span>
-                </div>
-                <div class="lbl" style="margin-top: 8px" id="peakHint">
-                  Berangkat sebelum 06.30 untuk tetap dapat harga Flex · sisa 18 menit
-                </div>
+                <div class="legend"><span>06.00</span><span>06.30–08.30</span><span>16.30–18.30</span><span>21.00</span></div>
+                <div class="lbl" style="margin-top: 8px" id="peakHint">Tap-in sebelum 06.30 untuk tarif luar jam sibuk</div>
               </div>
             </div>
             <div class="float2">
               <div class="card">
                 <div class="pkg">
-                  <div class="nm">Biaya shuttle per perjalanan<b>Hari ini</b></div>
-                  <span class="chip o">Hemat <span data-bind="saving"></span></span>
+                  <div class="nm">Tarif shuttle per perjalanan<b>Ditagih ke kantor</b></div>
+                  <span class="chip o">Luar jam sibuk −20%</span>
                 </div>
                 <div class="prices">
-                  <div class="price"><small>Reguler (jam sibuk)</small><b data-bind="reg"></b></div>
-                  <div class="price flex"><small>Flex (luar jam sibuk)</small><b data-bind="flex"></b></div>
+                  <div class="price"><small>Jam sibuk</small><b data-bind="pPeak"></b></div>
+                  <div class="price flex"><small>Luar jam sibuk</small><b data-bind="pOff"></b></div>
                 </div>
                 <p class="small" style="margin-top: 8px">
-                  KRL tetap tarif resmi. Kantor menanggung <span data-bind="share"></span>, sisanya dipotong
-                  dari gaji. Angka ilustrasi.
+                  Tarif dipilih otomatis dari jam tap-in KRL, tanpa klaim. Bagianmu <b style="color: var(--green)">Rp0</b>. <span data-bind="krlNote"></span>
                 </p>
               </div>
             </div>
             <div class="sec">
               <div class="qa">
-                <button onclick="go('wl-trip')">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                  >
-                    <circle cx="6" cy="19" r="2" />
-                    <circle cx="18" cy="5" r="2" />
-                    <path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8" /></svg
-                  >Perjalanan
-                </button>
-                <button onclick="go('wl-qr')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="3" y="3" width="7" height="7" rx="1" />
-                    <rect x="14" y="3" width="7" height="7" rx="1" />
-                    <rect x="3" y="14" width="7" height="7" rx="1" />
-                    <path d="M14 14h3v3h-3zM18 18h3v3" /></svg
-                  >QR Shuttle
-                </button>
-                <button onclick="go('wl-hist')">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                  >
-                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                    <path d="M3 3v5h5M12 7v5l3 2" /></svg
-                  >Riwayat
-                </button>
-                <button onclick="sheet('bantuan')">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" /></svg
-                  >Bantuan
-                </button>
+                <button onclick="go('wl-pick')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Pilih jam</button>
+                <button onclick="go('wl-trip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8" /></svg>Pantau</button>
+                <button onclick="go('wl-qr')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM18 18h3v3" /></svg>QR Shuttle</button>
+                <button onclick="go('wl-hist')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></svg>Riwayat</button>
               </div>
             </div>
             <div class="sec">
-              <h3>Rekomendasi berangkat <a onclick="go('wl-trip')">Mulai</a></h3>
+              <h3>Jadwal hari ini <a onclick="go('wl-pick')">Ubah</a></h3>
               <div class="card mt" style="padding: 4px 14px">
                 <div class="trip" onclick="go('wl-trip')">
-                  <div class="t"><b>06.15</b><small>Bogor</small></div>
-                  <div class="mid"><b>KRL tiba Sudirman 07.02</b>Shuttle 07.05 · tiba kantor 07.25</div>
-                  <div class="pr"><span class="badge-flex">FLEX</span><b data-bind="flex"></b></div>
+                  <div class="t"><b>06.15</b><small>Tap-in</small></div>
+                  <div class="mid"><b>KRL tiba Tanjung Barat 07.02</b>Shuttle 07.05 · Bay B2 · tiba kantor 07.25</div>
+                  <div class="pr"><span class="badge-flex">LUAR SIBUK</span><b data-bind="pOff"></b></div>
                 </div>
-                <div class="trip">
-                  <div class="t"><b>06.27</b><small>Bogor</small></div>
-                  <div class="mid"><b>KRL tiba Sudirman 07.14</b>Shuttle 07.17 · tiba kantor 07.37</div>
-                  <div class="pr"><span class="badge-flex">FLEX</span><b data-bind="flex"></b></div>
-                </div>
-                <div class="trip">
-                  <div class="t"><b>06.40</b><small>Bogor</small></div>
-                  <div class="mid">
-                    <b>KRL tiba Sudirman 07.27 · padat</b>Shuttle 07.30 · tiba kantor 07.50
-                  </div>
-                  <div class="pr"><span class="badge-reg">REGULER</span><b data-bind="reg"></b></div>
+                <div class="trip" onclick="go('wl-pick')">
+                  <div class="t"><b>17.05</b><small>Pulang</small></div>
+                  <div class="mid"><b>Shuttle kantor → Tanjung Barat</b>Kursi disiapkan sesuai pola kerja</div>
+                  <div class="pr"><span class="badge-reg">JAM SIBUK</span><b data-bind="pPeak"></b></div>
                 </div>
               </div>
             </div>
             <div class="sec">
               <h3>Bulan ini</h3>
               <div class="stats">
-                <div class="st">
-                  <small>Hari ke kantor</small><b>18 hari</b
-                  ><span class="d up"
-                    ><span data-bind="flexTrips"></span> dari <span data-bind="krlTrips"></span> perjalanan
-                    Flex</span
-                  >
-                </div>
-                <div class="st">
-                  <small>Emisi dihemat</small><b>18 kg CO₂</b><span class="d up">vs motor pribadi</span>
-                </div>
-                <div class="st">
-                  <small>Ketepatan tiba</small><b>96%</b><span class="d up">sebelum 07.45</span>
-                </div>
-                <div class="st acc">
-                  <small>Bagianmu (<span data-bind="empShare"></span>)</small><b data-bind="empAmount"></b
-                  ><span class="small" style="color: rgba(255, 255, 255, 0.7)">dipotong dari gaji</span>
-                </div>
+                <div class="st"><small>Perjalanan</small><b><span data-bind="trips"></span> kali</b><span class="d up"><span data-bind="tripsOff"></span> di luar jam sibuk</span></div>
+                <div class="st"><small>Ketepatan tiba</small><b>96%</b><span class="d up">target ≥95%</span></div>
+                <div class="st"><small>Emisi dihindari</small><b>±18 kg CO₂</b><span class="d up">vs ojol</span></div>
+                <div class="st acc"><small>Ditagih ke kantor</small><b data-bind="billCompany"></b><span class="small" style="color: rgba(255, 255, 255, 0.75)">bagianmu Rp0</span></div>
+              </div>
+            </div>
+            <div class="sec" style="padding-top: 0">
+              <div class="card small" style="line-height: 1.6">
+                <b style="color: var(--navy-d)">Di dalam shuttle</b> · HiAce 12 kursi, WiFi &amp; USB charger. Siaga di bay 5 menit sebelum KRL tiba, menunggu KRL maksimal 10 menit.
               </div>
             </div>
           </section>
 
-          <!-- ================= WL: PERJALANAN ================= -->
+          <!-- ================= WL: PILIH JAM (langkah 3) ================= -->
+          <section class="screen" id="s-wl-pick">
+            <div class="ph">
+              <button onclick="go('wl')" aria-label="Kembali"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg></button>
+              <h2>
+                Pilih Keberangkatan
+                <div class="sub">Bogor → Tanjung Barat · Bay B2</div>
+              </h2>
+            </div>
+            <div class="sec">
+              <div class="seg"><button class="on" onclick="pickDir(this, 'go')">Berangkat</button><button onclick="pickDir(this, 'back')">Pulang</button></div>
+              <div class="card mt" style="padding: 4px 14px" id="pickList"></div>
+              <div class="alert n mt">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                <div>Kursimu <b>diamankan otomatis sejak tap-in KRL</b>. Jam sibuk shuttle berangkat tiap 10 menit, kapasitas 12 kursi; karyawan mitra diprioritaskan.</div>
+              </div>
+              <button class="btn p mt" id="pickBtn" onclick="confirmPick()">Simpan jadwal</button>
+            </div>
+          </section>
+
+          <!-- ================= WL: PANTAU PERJALANAN (langkah 4) ================= -->
           <section class="screen" id="s-wl-trip">
             <div class="ph">
-              <button onclick="go('wl')" aria-label="Kembali">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
+              <button onclick="go('wl')" aria-label="Kembali"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg></button>
               <h2>
                 Perjalanan Hari Ini
-                <div class="sub">Bogor → Sudirman → Menara Sudirman</div>
+                <div class="sub">Bogor → Tanjung Barat → kantor · ±70 menit</div>
               </h2>
             </div>
             <div class="sec">
               <div id="tripAlert"></div>
               <div class="livemap">
                 <svg width="100%" height="150" viewBox="0 0 358 150" preserveAspectRatio="none">
-                  <path
-                    d="M20 120 C 90 120, 110 40, 190 45 S 300 70, 338 30"
-                    fill="none"
-                    stroke="#C9C6EA"
-                    stroke-width="8"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    id="prog"
-                    d="M20 120 C 90 120, 110 40, 190 45 S 300 70, 338 30"
-                    fill="none"
-                    stroke="#ED6B23"
-                    stroke-width="8"
-                    stroke-linecap="round"
-                    stroke-dasharray="420"
-                    stroke-dashoffset="420"
-                  />
+                  <path d="M20 120 C 90 120, 110 40, 190 45 S 300 70, 338 30" fill="none" stroke="#C9C6EA" stroke-width="8" stroke-linecap="round" />
+                  <path id="prog" d="M20 120 C 90 120, 110 40, 190 45 S 300 70, 338 30" fill="none" stroke="#ED6B23" stroke-width="8" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420" />
                   <circle cx="20" cy="120" r="7" fill="#2D2A70" />
                   <circle cx="190" cy="45" r="7" fill="#2D2A70" />
                   <circle cx="338" cy="30" r="7" fill="#2D2A70" />
                   <text x="20" y="142" font-size="10" fill="#1E1C4D" font-family="Poppins">Bogor</text>
-                  <text x="168" y="30" font-size="10" fill="#1E1C4D" font-family="Poppins">Sudirman</text>
-                  <text x="282" y="18" font-size="10" fill="#1E1C4D" font-family="Poppins">Kantor</text>
-                  <g id="dotg">
-                    <circle id="mover" cx="20" cy="120" r="9" fill="#fff" stroke="#ED6B23" stroke-width="4" />
-                  </g>
+                  <text x="152" y="30" font-size="10" fill="#1E1C4D" font-family="Poppins">Tanjung Barat</text>
+                  <text x="292" y="18" font-size="10" fill="#1E1C4D" font-family="Poppins">Kantor</text>
+                  <g id="dotg"><circle id="mover" cx="20" cy="120" r="9" fill="#fff" stroke="#ED6B23" stroke-width="4" /></g>
                 </svg>
               </div>
               <div class="card mt">
@@ -781,93 +661,91 @@
               </div>
               <div class="card mt" id="shuttleCard">
                 <div class="shuttle">
-                  <div class="bus">
-                    <svg
-                      width="28"
-                      height="28"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                    >
-                      <rect x="3" y="5" width="18" height="12" rx="3" />
-                      <path d="M3 11h18M7 17v2M17 17v2" />
-                    </svg>
-                  </div>
+                  <div class="bus"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="3" /><path d="M3 11h18M7 17v2M17 17v2" /></svg></div>
                   <div class="info">
-                    <b>Shuttle WL-07 · B 7204 KAI</b>Bay B2 · Pengemudi: Pak Darto · Rute Sudirman–Setiabudi
-                    <div class="seat"><span id="seatbar" style="width: 36%"></span></div>
-                    <span id="seattxt">9 dari 14 kursi tersedia</span>
+                    <b id="busName">Shuttle WL-07 · B 7204 KAI</b>HiAce · Bay B2 · Pak Darto · WiFi &amp; USB
+                    <div class="seat"><span id="seatbar" style="width: 42%"></span></div>
+                    <span id="seattxt">7 dari 12 kursi tersedia</span>
                   </div>
                 </div>
                 <div class="kv">
-                  <div>Perkiraan berangkat<b id="kvDep">07.05</b></div>
+                  <div>Berangkat dari bay<b id="kvDep">07.05</b></div>
                   <div>Perkiraan tiba kantor<b id="kvArr">07.25</b></div>
                 </div>
               </div>
               <button class="btn p mt" id="simBtn" onclick="simStep()">Simulasikan: tap-in di Bogor</button>
-              <button class="btn s mt" onclick="simDelay()">Simulasikan KRL terlambat</button>
+              <div class="two mt">
+                <button class="btn s" onclick="simDelay(4)">KRL telat 4 menit</button>
+                <button class="btn s" onclick="simDelay(12)">KRL telat 12 menit</button>
+              </div>
             </div>
           </section>
 
-          <!-- ================= WL: QR ================= -->
+          <!-- ================= WL: KRL TELAT (langkah 6) ================= -->
+          <section class="screen" id="s-wl-late">
+            <div class="ph">
+              <button onclick="go('wl-trip')" aria-label="Kembali"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg></button>
+              <h2>
+                Info Perjalanan
+                <div class="sub">Gangguan KRL hari ini</div>
+              </h2>
+            </div>
+            <div class="sec">
+              <div class="alert o">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                <div><b>KRL-mu terlambat 12 menit.</b> Lebih dari batas tunggu shuttle (10 menit), jadi sistem langsung mengatur ulang perjalananmu.</div>
+              </div>
+              <div class="card mt">
+                <b style="font-size: 13px; color: var(--navy-d)">Yang sudah kami lakukan</b>
+                <div class="done"><i>✓</i><div><b>Kursimu dipindah otomatis</b>Ke shuttle WL-09, berangkat 07.17 dari Bay B2. Dipindah dalam &lt;2 menit.</div></div>
+                <div class="done"><i>✓</i><div><b>Shuttle cadangan disiagakan</b>Unit cadangan di bay untuk penumpang dari KRL yang sama.</div></div>
+                <div class="done"><i>✓</i><div><b>Bukti terlambat dikirim ke HR</b>HR PT Maju Sejahtera menerima bukti otomatis. Kamu tidak perlu lapor.</div></div>
+              </div>
+              <div class="card mt">
+                <div class="row"><b style="font-size: 13px; color: var(--navy-d)">Bukti keterlambatan KRL</b><span class="chip g">Terkirim</span></div>
+                <div class="kv">
+                  <div>Jadwal tiba<b>07.02</b></div>
+                  <div>Tiba aktual<b style="color: var(--red)">07.14</b></div>
+                  <div>Perkiraan tiba kantor<b>07.37</b></div>
+                  <div>No. bukti<b>WL-TB-261128-07</b></div>
+                </div>
+                <p class="small" style="margin-top: 8px">Diambil dari data posisi KRL dan jam tap-in. Tidak bisa diubah manual.</p>
+              </div>
+              <button class="btn p mt" onclick="go('wl-trip')">Kembali ke perjalanan</button>
+            </div>
+          </section>
+
+          <!-- ================= WL: QR (langkah 5) ================= -->
           <section class="screen" id="s-wl-qr">
             <div class="ph">
-              <button onclick="go('wl')" aria-label="Kembali">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
+              <button onclick="go('wl')" aria-label="Kembali"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg></button>
               <h2>
-                QR Shuttle
-                <div class="sub">Tunjukkan ke pengemudi saat naik</div>
+                QR Naik Shuttle
+                <div class="sub">Tunjukkan ke sopir saat naik</div>
               </h2>
             </div>
             <div class="qrbox">
-              <div class="row">
-                <span class="small">Shuttle WL-07 · Bay B2</span
-                ><span class="badge-flex" id="qrBadge">FLEX</span>
-              </div>
+              <div class="row"><span class="small">Shuttle WL-07 · Bay B2 · Tanjung Barat</span><span class="badge-flex" id="qrBadge">LUAR SIBUK</span></div>
               <svg class="qr" id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
-              <div class="timer">Kode berganti otomatis dalam <b id="qrT">30</b> detik</div>
+              <div class="timer">Kode berganti otomatis dalam <b id="qrT">30</b> detik · anti titip</div>
               <div class="dash"></div>
               <div class="kv" style="text-align: left">
-                <div>Harga shuttle<b id="qrPrice" data-bind="flex"></b></div>
-                <div>Ditanggung kantor<b data-bind="share"></b></div>
+                <div>Tarif perjalanan<b id="qrPrice" data-bind="pOff"></b></div>
+                <div>Dibayar<b style="color: var(--green)">Kantor · Rp0</b></div>
                 <div>Tap-in KRL<b>06.15 · Bogor</b></div>
                 <div>Status<b style="color: var(--green)">Siap dipindai</b></div>
               </div>
             </div>
             <div class="sec" style="padding-top: 0">
-              <button class="btn n" onclick="scanDone()">Simulasikan: QR dipindai pengemudi</button>
+              <p class="small" style="margin-bottom: 10px">HP mati atau sinyal hilang? Tap kartu KMT/e-money di perangkat sopir sebagai cadangan.</p>
+              <button class="btn n" onclick="scanDone()">Simulasikan: QR dipindai sopir</button>
             </div>
           </section>
 
-          <!-- ================= WL: RIWAYAT ================= -->
+          <!-- ================= WL: RIWAYAT & TAGIHAN ================= -->
           <section class="screen" id="s-wl-hist">
             <div class="ph">
-              <button onclick="go('wl')" aria-label="Kembali">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
+              <button onclick="go('wl')" aria-label="Kembali"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg></button>
               <h2>
                 Riwayat &amp; Tagihan
                 <div class="sub">November 2026</div>
@@ -875,192 +753,201 @@
             </div>
             <div class="sec">
               <div class="card">
-                <div class="row">
-                  <div class="small">Total bulan ini</div>
-                  <span class="chip n">Ditagih ke kantor</span>
-                </div>
-                <div
-                  style="font-size: 24px; font-weight: 700; color: var(--navy-d); margin-top: 4px"
-                  data-bind="billTotal"
-                ></div>
+                <div class="row"><div class="small">Ditagih ke kantor bulan ini</div><span class="chip n">Tanpa reimburse</span></div>
+                <div style="font-size: 24px; font-weight: 700; color: var(--navy-d); margin-top: 4px" data-bind="billCompany"></div>
                 <div class="divider"></div>
-                <div class="row small">
-                  <span>KRL (tarif resmi, <span data-bind="krlTrips"></span> perjalanan)</span
-                  ><b style="color: var(--navy-d)" data-bind="billKrl"></b>
-                </div>
-                <div class="row small" style="margin-top: 4px">
-                  <span
-                    >Shuttle (<span data-bind="flexTrips"></span> Flex +
-                    <span data-bind="regTrips"></span> Reguler)</span
-                  ><b style="color: var(--navy-d)" data-bind="billShuttle"></b>
-                </div>
-                <div class="row small" style="margin-top: 4px">
-                  <span>Ditanggung kantor (<span data-bind="share"></span>)</span
-                  ><b style="color: var(--green)" data-bind="billCompany"></b>
-                </div>
-                <div class="row small" style="margin-top: 4px">
-                  <span>Bagianmu (<span data-bind="empShare"></span>, potong gaji)</span
-                  ><b style="color: var(--navy-d)" data-bind="empAmount"></b>
-                </div>
-                <p class="small" style="margin-top: 8px">Tidak perlu reimburse. Semua angka ilustrasi.</p>
+                <div class="row small"><span>Luar jam sibuk (<span data-bind="tripsOff"></span> × <span data-bind="pOff"></span>)</span><b style="color: var(--navy-d)" data-bind="billOff"></b></div>
+                <div class="row small" style="margin-top: 4px"><span>Jam sibuk (<span data-bind="tripsPeak"></span> × <span data-bind="pPeak"></span>)</span><b style="color: var(--navy-d)" data-bind="billPeak"></b></div>
+                <div class="row small" style="margin-top: 4px" id="krlRow"><span>KRL (tarif resmi, <span data-bind="trips"></span> perjalanan)</span><b style="color: var(--navy-d)" data-bind="billKrl"></b></div>
+                <div class="row small" style="margin-top: 4px"><span>Bagianmu</span><b style="color: var(--green)">Rp0</b></div>
+                <p class="small" style="margin-top: 8px"><span data-bind="krlNote"></span> Angka ilustrasi.</p>
               </div>
               <h3 style="font-size: 14px; color: var(--navy-d); margin-top: 16px">Perjalanan terakhir</h3>
               <div class="card mt" style="padding: 4px 14px" id="histList"></div>
             </div>
           </section>
 
-          <!-- ================= WL: RATING ================= -->
+          <!-- ================= WL: TIBA & NILAI (langkah 7) ================= -->
           <section class="screen" id="s-wl-rate">
             <div class="ph">
-              <button onclick="go('wl')" aria-label="Kembali">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
-              <h2>Kamu sudah sampai</h2>
+              <button onclick="go('wl')" aria-label="Kembali"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg></button>
+              <h2>Perjalanan Selesai</h2>
             </div>
             <div class="sec" style="text-align: center">
               <div class="alert g" style="text-align: left">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                >
-                  <path d="M5 12l5 5 9-10" />
-                </svg>
-                <div>
-                  <b>Tiba 07.25 di Menara Sudirman.</b><br />Total perjalanan 70 menit · hemat 1,1 kg CO₂
-                  dibanding motor.
-                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10" /></svg>
+                <div><b id="arrTxt">Tiba 07.25, 20 menit sebelum jam masuk.</b><br />Tepat waktu, tanpa ojek.</div>
               </div>
-              <h3 style="font-size: 15px; color: var(--navy-d); margin-top: 18px">
-                Bagaimana shuttle hari ini?
-              </h3>
+              <div class="stats mt" style="text-align: left">
+                <div class="st"><small>Total perjalanan</small><b id="sumTotal">70 mnt</b></div>
+                <div class="st"><small>Tunggu shuttle</small><b id="sumWait">3 mnt</b></div>
+                <div class="st"><small>Emisi dihindari</small><b>±0,4 kg CO₂</b></div>
+                <div class="st"><small>RailPoint</small><b>+15 poin</b></div>
+              </div>
+              <h3 style="font-size: 15px; color: var(--navy-d); margin-top: 18px">Bagaimana shuttle hari ini?</h3>
               <div class="stars" id="stars"></div>
               <div class="tags" id="tags"></div>
-              <textarea
-                class="inp"
-                id="fb"
-                rows="3"
-                placeholder="Ceritakan pengalamanmu (opsional)"
-                style="margin-top: 12px; resize: none"
-              ></textarea>
+              <textarea class="inp" id="fb" rows="3" placeholder="Ceritakan pengalamanmu (opsional)" style="margin-top: 12px; resize: none"></textarea>
               <div class="err" id="rateErr" style="text-align: left">Pilih jumlah bintang dulu.</div>
+              <p class="small" style="margin-top: 8px; text-align: left">Ulasan masuk evaluasi mingguan operator (NPS &amp; CSAT). Keluhan ditangani maksimal 24 jam.</p>
               <button class="btn p mt" onclick="sendRate()">Kirim ulasan</button>
             </div>
           </section>
 
-          <!-- ================= WL: HR DASHBOARD ================= -->
+          <!-- ================= DASHBOARD HR (Appendix 6) ================= -->
           <section class="screen" id="s-hr">
             <div class="wlhero" style="padding-bottom: 20px">
               <div class="top">
                 <div>
                   <div class="logo">Work<b>Link</b> HR</div>
-                  <div class="comp">PT Maju Sejahtera · Nov 2026</div>
-                </div>
-                <div class="toggle">
-                  <button onclick="mode('emp')">Karyawan</button
-                  ><button class="on" onclick="mode('hr')">Mode HR</button>
+                  <div class="comp">PT Maju Sejahtera · November 2026</div>
                 </div>
               </div>
+              <div class="roles"></div>
             </div>
             <div class="sec">
-              <div class="stats">
-                <div class="st acc">
-                  <small>Tagihan berjalan</small><b>Rp38,4 jt</b
-                  ><span class="small" style="color: rgba(255, 255, 255, 0.7)">jatuh tempo 5 Des</span>
-                </div>
-                <div class="st">
-                  <small>Karyawan aktif</small><b>186 / 214</b><span class="d up">+12 bulan ini</span>
-                </div>
-                <div class="st">
-                  <small>Perjalanan di luar jam sibuk</small><b>64%</b><span class="d up">+9 poin</span>
-                </div>
-                <div class="st">
-                  <small>Ketepatan tiba</small><b>95,8%</b><span class="d up">target ≥ 95%</span>
-                </div>
+              <div class="card">
+                <div class="row"><div class="small">Tagihan berjalan · terkirim 1 Des, jatuh tempo 5 Des</div></div>
+                <div style="font-size: 24px; font-weight: 700; color: var(--navy-d); margin-top: 4px" data-bind="hrTotal"></div>
+                <div class="divider"></div>
+                <div class="row small"><span><span data-bind="hrPeakEmp"></span> karyawan jam sibuk × 2 × <span data-bind="hrDays"></span> hari × <span data-bind="pPeak"></span></span><b style="color: var(--navy-d)" data-bind="hrPeak"></b></div>
+                <div class="row small" style="margin-top: 4px"><span><span data-bind="hrOffEmp"></span> karyawan fleksibel × 2 × <span data-bind="hrDays"></span> hari × <span data-bind="pOff"></span></span><b style="color: var(--navy-d)" data-bind="hrOff"></b></div>
+                <div class="row small" style="margin-top: 4px"><span>Biaya kemitraan (dashboard, laporan emisi, tagihan)</span><b style="color: var(--navy-d)" data-bind="fee"></b></div>
+                <p class="small" style="margin-top: 8px">Karyawan jam sibuk ±<span data-bind="hrPerPeak"></span> per orang per bulan. Tidak ada reimburse.</p>
+                <button class="btn s mt" onclick="toast('Invoice November 2026 diunduh (simulasi).')">Unduh invoice</button>
+              </div>
+              <div class="stats mt">
+                <div class="st"><small>Karyawan aktif</small><b><span data-bind="hrEmployees"></span> orang</b><span class="d up">2 pola fleksibel</span></div>
+                <div class="st"><small>Ketepatan tiba</small><b>96,4%</b><span class="d up">target ≥95%</span></div>
+                <div class="st"><small>Bukti telat KRL</small><b>3</b><span class="d up">dikirim otomatis</span></div>
+                <div class="st"><small>Emisi dihindari</small><b>±159 kg</b><span class="d up">CO₂ · Scope 3</span></div>
               </div>
               <div class="card mt">
-                <div class="row">
-                  <b style="font-size: 13px; color: var(--navy-d)">Perjalanan per minggu</b
-                  ><span class="small">Flex vs Reguler</span>
-                </div>
+                <div class="row"><b style="font-size: 13px; color: var(--navy-d)">Perjalanan per minggu</b><span class="small">jam sibuk vs luar</span></div>
                 <div class="chart" id="hrChart"></div>
-                <div class="lg">
-                  <span><i style="background: var(--orange)"></i>Flex</span
-                  ><span><i style="background: var(--navy)"></i>Reguler</span>
-                </div>
+                <div class="lg"><span><i style="background: var(--navy)"></i>Jam sibuk</span><span><i style="background: var(--orange)"></i>Luar jam sibuk</span></div>
               </div>
               <div class="card mt">
-                <b style="font-size: 13px; color: var(--navy-d)">Rute utama</b>
-                <table class="tbl">
-                  <tr>
-                    <th>Rute</th>
-                    <th>Karyawan</th>
-                    <th>Flex</th>
-                    <th>Tepat waktu</th>
-                  </tr>
-                  <tr>
-                    <td><b>Bogor → Sudirman</b></td>
-                    <td>72</td>
-                    <td>68%</td>
-                    <td>96%</td>
-                  </tr>
-                  <tr>
-                    <td><b>Bekasi → Sudirman</b></td>
-                    <td>51</td>
-                    <td>59%</td>
-                    <td>94%</td>
-                  </tr>
-                  <tr>
-                    <td><b>Serpong → Karet</b></td>
-                    <td>38</td>
-                    <td>66%</td>
-                    <td>97%</td>
-                  </tr>
-                  <tr>
-                    <td><b>Depok → Sudirman</b></td>
-                    <td>25</td>
-                    <td>61%</td>
-                    <td>95%</td>
-                  </tr>
-                </table>
+                <b style="font-size: 13px; color: var(--navy-d)">Daftar karyawan</b>
+                <table class="tbl" id="empTbl"></table>
+                <button class="btn s mt" onclick="toast('Undangan dikirim ke email kerja karyawan baru (simulasi).')">+ Daftarkan email karyawan</button>
+              </div>
+              <div class="card mt">
+                <b style="font-size: 13px; color: var(--navy-d)">Bukti keterlambatan KRL</b>
+                <div id="lateList"></div>
               </div>
               <div class="card mt">
                 <div class="row">
                   <div>
-                    <b style="font-size: 13px; color: var(--navy-d)">Laporan keberlanjutan</b>
-                    <div class="small">Estimasi emisi perjalanan karyawan (Scope 3)</div>
+                    <b style="font-size: 13px; color: var(--navy-d)">Laporan emisi (Scope 3)</b>
+                    <div class="small">Estimasi emisi perjalanan karyawan yang dihindari</div>
                   </div>
-                  <span class="chip g">−3,1 ton CO₂</span>
+                  <span class="chip g">−159 kg CO₂</span>
                 </div>
-                <button class="btn s mt" onclick="toast('Laporan PDF November 2026 disiapkan (simulasi).')">
-                  Unduh laporan bulanan
-                </button>
+                <button class="btn s mt" onclick="toast('Laporan emisi November 2026 disiapkan (simulasi).')">Unduh laporan ESG</button>
               </div>
               <div class="card mt">
-                <b style="font-size: 13px; color: var(--navy-d)">Pengaturan paket</b>
-                <div class="row small" style="margin-top: 8px">
-                  <span>Porsi ditanggung kantor</span><b style="color: var(--navy-d)" data-bind="share"></b>
+                <b style="font-size: 13px; color: var(--navy-d)">Kemitraan</b>
+                <div class="row small" style="margin-top: 8px"><span>Status</span><b style="color: var(--green)">Kontrak aktif (setelah pilot gratis 1 bulan)</b></div>
+                <div class="row small" style="margin-top: 4px"><span>Titik WorkLink</span><b style="color: var(--navy-d)">Tanjung Barat · Bay B2</b></div>
+                <div class="row small" style="margin-top: 4px"><span>Domain email terdaftar</span><b style="color: var(--navy-d)">@majusejahtera.co.id</b></div>
+                <div class="row small" style="margin-top: 4px"><span>Standar layanan</span><b style="color: var(--navy-d)">≥95% tepat waktu · tunggu ≤10 mnt</b></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= APLIKASI SOPIR (Appendix 6) ================= -->
+          <section class="screen" id="s-drv">
+            <div class="wlhero" style="padding-bottom: 20px">
+              <div class="top">
+                <div>
+                  <div class="logo">Work<b>Link</b> Driver</div>
+                  <div class="comp">Pak Darto · WL-07 · B 7204 KAI · shift 05.30–13.30</div>
                 </div>
-                <div class="row small" style="margin-top: 4px">
-                  <span>Paket aktif</span><b style="color: var(--navy-d)">Flex · Hybrid · Reguler</b>
+              </div>
+              <div class="roles"></div>
+            </div>
+            <div class="sec">
+              <div class="card">
+                <div class="row"><b style="font-size: 13px; color: var(--navy-d)">Cek sebelum jalan (P2H)</b><span class="chip g">Lolos 04.30</span></div>
+                <div class="checks">
+                  <span>✓ Rem &amp; ban</span><span>✓ Lampu &amp; sein</span><span>✓ AC</span><span>✓ WiFi &amp; USB</span><span>✓ APAR &amp; P3K</span><span>✓ Cek alkohol 0,00</span>
                 </div>
-                <div class="row small" style="margin-top: 4px">
-                  <span>Domain email terdaftar</span><b style="color: var(--navy-d)">@majusejahtera.co.id</b>
+              </div>
+              <div class="card mt">
+                <div class="row">
+                  <div>
+                    <div class="small">Keberangkatan berikutnya · Bay B2</div>
+                    <b style="font-size: 22px; color: var(--navy-d)">07.05</b>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="small">KRL dari Bogor</div>
+                    <b style="color: var(--navy-d)" id="drvKrl">tiba 07.02 · tepat</b>
+                  </div>
                 </div>
+                <div class="alert n mt" style="margin-bottom: 0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                  <div>Batas tunggu KRL: <b>sampai 07.12</b> (maks 10 menit). Lewat dari itu, penumpang otomatis dipindah ke keberangkatan berikutnya.</div>
+                </div>
+              </div>
+              <div class="card mt">
+                <div class="row"><b style="font-size: 13px; color: var(--navy-d)">Manifest penumpang</b><span class="small" id="mfCount"></span></div>
+                <div id="manifest"></div>
+              </div>
+              <button class="btn p mt" onclick="drvScan()">Pindai QR penumpang</button>
+              <div class="two mt">
+                <button class="btn n" onclick="drvGo()">Berangkat</button>
+                <button class="btn s" onclick="sheet('lapor')">Lapor gangguan</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= PUSAT KENDALI KAI (Appendix 6 & 8) ================= -->
+          <section class="screen" id="s-ops">
+            <div class="wlhero" style="padding-bottom: 20px">
+              <div class="top">
+                <div>
+                  <div class="logo">Work<b>Link</b> Kendali</div>
+                  <div class="comp">Pusat kendali KAI · 3 titik pilot · 24 HiAce</div>
+                </div>
+              </div>
+              <div class="roles"></div>
+            </div>
+            <div class="sec">
+              <div class="stats">
+                <div class="st"><small>Berangkat ≤10 mnt setelah KRL</small><b>96,2%</b><span class="d up">SLA ≥95%</span></div>
+                <div class="st"><small>Okupansi jam sibuk</small><b>83%</b><span class="d up">12 kursi/unit</span></div>
+                <div class="st"><small>Okupansi luar jam sibuk</small><b>33%</b><span class="d up">target 42%</span></div>
+                <div class="st"><small>Keberangkatan hari ini</small><b>135</b><span class="d up">45 per titik</span></div>
+              </div>
+              <div class="card mt">
+                <div class="row"><b style="font-size: 13px; color: var(--navy-d)">Peringatan aktif</b><span class="chip r">3</span></div>
+                <div id="opsAlerts"></div>
+              </div>
+              <div class="card mt">
+                <b style="font-size: 13px; color: var(--navy-d)">Status per titik</b>
+                <table class="tbl">
+                  <tr><th>Titik</th><th>Okupansi</th><th>Headway</th><th>Tepat</th></tr>
+                  <tr><td><b>Tanjung Barat</b></td><td>86%</td><td>10 mnt</td><td>97%</td></tr>
+                  <tr><td><b>Pasar Minggu</b></td><td>91%</td><td>5 mnt*</td><td>95%</td></tr>
+                  <tr><td><b>Cawang</b></td><td>72%</td><td>10 mnt</td><td>96%</td></tr>
+                </table>
+                <p class="small" style="margin-top: 6px">*Unit cadangan masuk karena antrean lebih dari 1 shuttle.</p>
+              </div>
+              <div class="card mt">
+                <b style="font-size: 13px; color: var(--navy-d)">Armada per titik</b>
+                <div class="fleet"><span class="f1">5 berputar</span><span class="f2">1 cadangan</span><span class="f3">2 servis/lonjakan</span></div>
+                <p class="small" style="margin-top: 6px">HiAce sewa dari mitra operator, Rp16 jt/unit/bulan. Ketepatan &lt;95% atau pengganti &gt;15 mnt memotong nilai sewa.</p>
+              </div>
+              <div class="card mt">
+                <div class="row"><b style="font-size: 13px; color: var(--navy-d)">Unit economics per titik</b><span class="small">per bulan, Tahun 1</span></div>
+                <div class="kv">
+                  <div>Pendapatan<b>Rp183,6 jt</b></div>
+                  <div>Biaya<b>Rp157,0 jt</b></div>
+                  <div>Margin<b style="color: var(--green)">Rp26,6 jt</b></div>
+                  <div>Persentase<b>±14,5%</b></div>
+                </div>
+                <p class="small" style="margin-top: 8px">Pendapatan = tarif + kemitraan <span data-bind="fee"></span>/perusahaan + iklan armada (wrap &amp; TV). Invoice ke 18 perusahaan dikirim tiap tanggal 1.</p>
               </div>
             </div>
           </section>
@@ -1151,6 +1038,9 @@
     <script src="assets/js/history.js"></script>
     <script src="assets/js/rating.js"></script>
     <script src="assets/js/hr.js"></script>
+    <script src="assets/js/pick.js"></script>
+    <script src="assets/js/driver.js"></script>
+    <script src="assets/js/ops.js"></script>
     <script src="assets/js/main.js"></script>
   </body>
 </html>

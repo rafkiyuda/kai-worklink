@@ -1,23 +1,25 @@
 /* history */
 const hist = [
-  ['Kam, 5 Nov', 'Bogor → Menara Sudirman', 'FLEX', rp(CONFIG.shuttle.flex)],
-  ['Rab, 4 Nov', 'Bogor → Menara Sudirman', 'FLEX', rp(CONFIG.shuttle.flex)],
-  ['Sel, 3 Nov', 'Bogor → Menara Sudirman', 'REGULER', rp(CONFIG.shuttle.reg)],
-  ['Sen, 2 Nov', 'Bogor → Menara Sudirman', 'FLEX', rp(CONFIG.shuttle.flex)],
+  ['Jum, 27 Nov', '06.15 · tiba 07.25', 'LUAR', 'Tepat waktu'],
+  ['Kam, 26 Nov', '06.15 · tiba 07.37', 'LUAR', 'KRL telat · bukti ke HR'],
+  ['Rab, 25 Nov', '06.40 · tiba 07.50', 'SIBUK', 'Tepat waktu'],
+  ['Sel, 24 Nov', '06.15 · tiba 07.24', 'LUAR', 'Tepat waktu'],
 ];
 function renderHist() {
   $('histList').innerHTML = hist
-    .map(
-      (h) =>
-        `<div class="trip"><div class="t"><b style="font-size:12px">${h[0].split(', ')[1]}</b><small>${h[0].split(', ')[0]}</small></div><div class="mid"><b>${h[1]}</b>KRL + shuttle · tepat waktu</div><div class="pr"><span class="${h[2] === 'FLEX' ? 'badge-flex' : 'badge-reg'}">${h[2]}</span><b>${h[3]}</b></div></div>`,
-    )
+    .map((h) => {
+      const peak = h[2] === 'SIBUK';
+      return `<div class="trip"><div class="t"><b style="font-size:12px">${h[0].split(', ')[1]}</b><small>${h[0].split(', ')[0]}</small></div><div class="mid"><b>Bogor → kantor</b>${h[1]} · ${h[3]}</div><div class="pr"><span class="${peak ? 'badge-reg' : 'badge-flex'}">${peak ? 'JAM SIBUK' : 'LUAR SIBUK'}</span><b>${rp(peak ? CONFIG.fare.partnerPeak : CONFIG.fare.partnerOff)}</b></div></div>`;
+    })
     .join('');
 }
 function addHist() {
-  hist.unshift(
-    ['Hari ini, 8 Nov', 'Bogor → Menara Sudirman', 'FLEX', rp(CONFIG.shuttle.flex)].map((x, i) =>
-      i === 0 ? 'Min, 8 Nov' : x,
-    ),
-  );
+  const late = delayed && delayed > CONFIG.shuttle.waitMax;
+  hist.unshift([
+    'Sab, 28 Nov',
+    '06.15 · tiba ' + (delayed ? delayTimes[delayed][4] : '07.25'),
+    'LUAR',
+    late ? 'KRL telat · bukti ke HR' : 'Tepat waktu',
+  ]);
   renderHist();
 }

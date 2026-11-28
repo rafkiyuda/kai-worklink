@@ -1,7 +1,7 @@
 /* notifications */
 const notifs = [
-  ['bus', 'Shuttle siap di Bay B2', 'Kemarin · WL-07 menunggu 5 menit sebelum KRL tiba.', 'Kemarin'],
-  ['info', 'Laporan Oktober tersedia', '14 perjalanan Flex, hemat 16 kg CO₂.', '1 Nov'],
+  ['warn', 'KRL terlambat 12 menit', 'Kemarin · kursimu dipindah ke WL-09, bukti telat sudah diterima HR.', 'Kemarin'],
+  ['info', 'Ringkasan Oktober', '42 perjalanan, 96% tepat waktu, ±18 kg CO₂ dihindari. Semua dibayar kantor.', '1 Nov'],
 ];
 const nIco = {
   bus: [

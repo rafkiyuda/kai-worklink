@@ -21,11 +21,13 @@ function checkEmail() {
   }
   if (!v.endsWith('@' + CONFIG.company.emailDomain)) {
     e.textContent =
-      'Domain email belum terdaftar di WorkLink. Minta HR mendaftarkan kantormu, atau untuk demo gunakan @majusejahtera.co.id.';
+      'Kantormu belum terdaftar di WorkLink. Minta HR mendaftarkan kantor, naik sebagai penumpang umum, atau untuk demo gunakan @majusejahtera.co.id.';
     e.style.display = 'block';
+    $('publicBtn').style.display = 'block';
     return;
   }
   e.style.display = 'none';
+  $('publicBtn').style.display = 'none';
   $('workEmail').textContent = v;
   $('emailBox').style.display = 'none';
   toast('Email cocok dengan PT Maju Sejahtera');
@@ -50,13 +52,14 @@ function finishOnb() {
   }
   activated = true;
   $('akunWL').textContent = 'Aktif';
-  $('akunWLdesc').textContent = 'PT Maju Sejahtera · Paket Flex · Bogor → Sudirman (Bay B2).';
+  $('akunWLdesc').textContent =
+    'PT Maju Sejahtera · Pola Flex · ' + $('from').value + ' → ' + $('to').value + ' (Bay B2) · dibayar kantor.';
   go('wl');
   toast('WorkLink aktif. Selamat bekerja tanpa ribet!');
   addNotif(
     'ok',
     'WorkLink aktif',
-    'Akunmu terhubung ke PT Maju Sejahtera. Rute: ' + $('from').value + ' → ' + $('to').value + '.',
+    'Terhubung ke PT Maju Sejahtera. Rute: ' + $('from').value + ' → ' + $('to').value + ', shuttle dari Bay B2.',
     'Baru saja',
   );
 }
